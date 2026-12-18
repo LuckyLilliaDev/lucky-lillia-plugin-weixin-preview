@@ -1,0 +1,84 @@
+{
+  "name": "@luckylillia-dev/plugin-weixin-preview",
+  "version": "1.0.0",
+  "description": "Preview WeChat Official Account (mp.weixin.qq.com) articles as clean screenshots",
+  "author": "LuckyLilliaDev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuckyLilliaDev/lucky-lillia-plugin-weixin-preview.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets",
+    "lib",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "keywords": [
+    "luckylillia-plugin",
+    "weixin",
+    "wechat",
+    "preview"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "dev": "tsc -p . --watch",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@luckylillia-dev/plugin-puppeteer": "^1.0.0",
+    "@luckylillia-dev/plugin-sdk": "^1.0.1"
+  },
+  "devDependencies": {
+    "@luckylillia-dev/plugin-puppeteer": "file:../lucky-lillia-plugin-puppeteer",
+    "@luckylillia-dev/plugin-sdk": "npm:@luckylillia/plugin-sdk@^1.0.1",
+    "@types/node": "^24.12.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "llbot": {
+    "title": {
+      "zh": "微信公众号预览",
+      "en": "WeChat Article Preview"
+    },
+    "description": {
+      "zh": "自动识别微信公众号文章链接（mp.weixin.qq.com），触发图片懒加载并去除二维码和广告区域后截图回复。",
+      "en": "Automatically captures clean screenshots of WeChat Official Account articles."
+    },
+    "category": "chat",
+    "icon": "assets/icon.svg",
+    "dependencies": {
+      "@luckylillia-dev/plugin-puppeteer": "^1.0.0"
+    },
+    "service": {
+      "required": [
+        "bots",
+        "commands",
+        "http",
+        "puppeteer"
+      ],
+      "optional": [
+        "tools"
+      ]
+    }
+  }
+}
