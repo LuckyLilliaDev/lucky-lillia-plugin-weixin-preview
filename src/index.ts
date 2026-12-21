@@ -9,7 +9,7 @@ import { captureWeixinTarget, detectWeixinTargets, type WeixinTarget } from './w
 export { Config }
 export { detectWeixinTargets } from './weixin.js'
 export const name = 'weixin-preview'
-export const inject = ['bots', 'commands', 'http', 'puppeteer']
+export const inject = ['bots', 'commands', 'std:http', 'puppeteer']
 
 const MAX_HISTORY = 5000
 

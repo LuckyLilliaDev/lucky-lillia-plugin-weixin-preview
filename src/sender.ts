@@ -57,14 +57,15 @@ async function uploadQQImage(
 
   let etag: string | null
   try {
-    const response = await ctx.http.request('PUT', prepared.presigned_url, {
+    const response = await ctx.std.http(prepared.presigned_url, {
+      method: 'PUT',
       data: new Uint8Array(png),
       headers: { 'Content-Type': 'image/png' },
-      responseType: 'text',
       redirect: 'error',
       timeout: 30_000,
       signal,
     })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
     etag = response.headers.get('etag')
   } catch {
     signal.throwIfAborted()
